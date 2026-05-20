@@ -104,7 +104,9 @@ ratio.weights<-function(categ){
 	else{
 	  for(k in 1:q){
 	    for(l in 1:q){
-	      weights[k,l] <- 1-((categ.vec[k]-categ.vec[l])/(categ.vec[k]+categ.vec[l]))^2 / ((xmax-xmin)/(xmax+xmin))^2
+			if(l == k){weights[k, l] <- 1}else{
+	      		weights[k,l] <- 1-((categ.vec[k]-categ.vec[l])/(categ.vec[k]+categ.vec[l]))^2 / ((xmax-xmin)/(xmax+xmin))^2
+			}
 	    }
 	  }
 	}
